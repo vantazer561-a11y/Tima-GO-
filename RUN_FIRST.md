@@ -12,6 +12,7 @@ After Unity imports packages and scripts:
 2. Open scene: Assets/TimaGO/Scenes/Boot.unity
 3. Press Play
 4. For iOS, follow BUILD_IOS.md
+5. For GitHub unsigned IPA CI, follow GITHUB_BUILD_UNSIGNED_IPA.md
 
 The generator creates:
 

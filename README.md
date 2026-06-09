@@ -29,3 +29,8 @@ This folder is the working Unity project root. Open this directory in Unity Hub 
 5. Add scenes to Build Settings.
 6. Switch platform to iOS.
 7. Build to Xcode.
+
+## GitHub unsigned IPA
+
+Unsigned iOS IPA CI is configured in `.github/workflows/build-ios-unsigned.yml`. Read `GITHUB_BUILD_UNSIGNED_IPA.md` before pushing to GitHub.
+
