@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace TimaGO.UI{[RequireComponent(typeof(RectTransform))]public sealed class SafeAreaFitter:MonoBehaviour{RectTransform rect;Rect last;void Awake(){rect=GetComponent<RectTransform>();Apply();}void Update(){if(last!=Screen.safeArea)Apply();}void Apply(){last=Screen.safeArea;Vector2 min=last.position,max=last.position+last.size;min.x/=Screen.width;min.y/=Screen.height;max.x/=Screen.width;max.y/=Screen.height;rect.anchorMin=min;rect.anchorMax=max;rect.offsetMin=Vector2.zero;rect.offsetMax=Vector2.zero;}}}

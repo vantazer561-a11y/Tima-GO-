@@ -1,0 +1,59 @@
+﻿name: Build Tima GO unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ios-unsigned:
+    name: Unity iOS unsigned IPA
+    runs-on: macos-14
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-TimaGO-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-TimaGO-iOS-
+
+      - name: Build Unity iOS Xcode project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.45f1
+          targetPlatform: iOS
+          buildMethod: TimaGO.EditorTools.Build.TimaGOIOSBuild.BuildIOSXcodeProject
+          allowDirtyBuild: true
+
+      - name: Create unsigned IPA
+        shell: bash
+        run: |
+          bash BuildScripts/create_unsigned_ipa.sh
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TimaGO-unsigned-ipa
+          path: Artifacts/iOS/TimaGO-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: TimaGO-Xcode-project
+          path: Builds/iOS/Xcode
+          if-no-files-found: warn

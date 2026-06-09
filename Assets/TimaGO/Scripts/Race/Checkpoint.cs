@@ -1,0 +1,2 @@
+using TimaGO.Vehicle;using UnityEngine;
+namespace TimaGO.Race{public sealed class Checkpoint:MonoBehaviour{public int index;public bool isFinishLine;public Transform respawnPoint;void OnTriggerEnter(Collider other){var car=other.GetComponentInParent<CarController>();if(car==null||RaceManager.Instance==null)return;RaceManager.Instance.RegisterCar(car);if(isFinishLine)RaceManager.Instance.PassFinish(car);else RaceManager.Instance.PassCheckpoint(car,index);}}}
